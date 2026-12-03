@@ -9,7 +9,48 @@
         WindowStyle="None"
         WindowStartupLocation="CenterScreen"
         AllowsTransparency="True"
-        Title="MainWindow" Height="600" Width="900">
+        Title="ProcessMonitor" Height="600" Width="900">
+
+    <Window.Resources>
+        <Style TargetType="{x:Type local:MainWindow}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Window}">
+                        <!-- Main window + outer margin for shadowing -->
+                        <Border Padding="{Binding OuterMarginSizeThickness, FallbackValue=10}">
+                            
+                            <!-- The main window outline-->
+                            <Grid>
+                                
+                                <!-- The main window with resizable outside margin-->
+                                <Border CornerRadius="{Binding WindowCornerRadius, FallbackValue=8}"
+                                        Background="{Binding ForegroundLightBrush, FallbackValue=White}">
+                                    <Border.Effect>
+                                        <DropShadowEffect ShadowDepth="0" Opacity="0.5">
+                                            
+                                        </DropShadowEffect>
+                                    </Border.Effect>                                    
+                                </Border>
+                                
+                                <!-- TODO: Continue with styling the template: add header -->
+                            </Grid>
+                            
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Replace standard chrome with a custom one-->
+    <WindowChrome.WindowChrome>
+        <WindowChrome
+            ResizeBorderThickness="{Binding ResizeBorderThickness}"
+            CaptionHeight="{Binding TitleHeight}"
+            GlassFrameThickness="0"
+            CornerRadius="0"/>
+    </WindowChrome.WindowChrome>
+    
     <Grid>
         
     </Grid>
