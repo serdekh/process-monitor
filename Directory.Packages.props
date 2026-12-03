@@ -2,18 +2,16 @@
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
-  
   <ItemGroup>
     <!-- Contracts -->
     <PackageVersion Include="Google.Protobuf" Version="3.36.2" />
-    <PackageVersion Include="Grpc.Tools" Version="2.85.0"/>
+    <PackageVersion Include="Grpc.Tools" Version="2.85.0" />
     <PackageVersion Include="Grpc.Core.Api" Version="2.85.0" />
-
     <!-- Server -->
     <PackageVersion Include="Grpc.AspNetCore" Version="2.85.0" />
-
     <!-- Client -->
     <PackageVersion Include="Grpc.Net.Client" Version="2.85.0" />
     <PackageVersion Include="Grpc.Net.ClientFactory" Version="2.85.0" />
+    <PackageVersion Include="PropertyChanged.Fody" Version="4.1.0" />
   </ItemGroup>
 </Project>

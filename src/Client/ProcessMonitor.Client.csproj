@@ -3,7 +3,17 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <UseWPF>true</UseWPF>
+    <ApplicationIcon>Images\Logos\logo.ico</ApplicationIcon>
   </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Images\Logos\logo.ico" />
+    <None Remove="Images\Logos\logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Images\Logos\logo.ico" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Contracts\ProcessMonitor.Contracts.csproj" />
@@ -14,6 +24,11 @@
     <PackageReference Include="Grpc.Net.Client" />
     <PackageReference Include="Grpc.Net.ClientFactory" />
     <PackageReference Include="Grpc.Tools" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Images\Logos\logo.ico" />
+    <Resource Include="Images\Logos\logo.png" />
   </ItemGroup>
 
 </Project>
