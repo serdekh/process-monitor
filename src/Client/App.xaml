@@ -7,7 +7,7 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <!-- 
-                    Order is important because controls can reference other
+                    Order is important because the controls can reference other
                     styles and if it's not defined before that it will force
                     a component to add a reference in itself which is unnecessary
                     since everything can be defined here in the right order

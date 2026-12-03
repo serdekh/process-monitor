@@ -7,6 +7,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Fonts\Aptos-Bold.ttf" />
+    <None Remove="Fonts\Aptos-Light.ttf" />
+    <None Remove="Fonts\Aptos.ttf" />
     <None Remove="Images\Logos\logo.ico" />
     <None Remove="Images\Logos\logo.png" />
   </ItemGroup>
@@ -28,6 +31,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Fonts\Aptos-Bold.ttf" />
+    <Resource Include="Fonts\Aptos-Light.ttf" />
+    <Resource Include="Fonts\Aptos.ttf" />
     <Resource Include="Images\Logos\logo.ico" />
     <Resource Include="Images\Logos\logo.png" />
   </ItemGroup>
