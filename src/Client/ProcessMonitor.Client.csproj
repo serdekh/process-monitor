@@ -24,6 +24,7 @@
     <PackageReference Include="Grpc.Net.Client" />
     <PackageReference Include="Grpc.Net.ClientFactory" />
     <PackageReference Include="Grpc.Tools" PrivateAssets="All" />
+    <PackageReference Include="PropertyChanged.Fody" />
   </ItemGroup>
 
   <ItemGroup>

@@ -4,6 +4,20 @@
              xmlns:local="clr-namespace:ProcessMonitor.Client"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- 
+                    Order is important because controls can reference other
+                    styles and if it's not defined before that it will force
+                    a component to add a reference in itself which is unnecessary
+                    since everything can be defined here in the right order
+                -->
+                <ResourceDictionary Source="/Styles/Colors.xaml"/>
+                <ResourceDictionary Source="/Styles/Fonts.xaml"/>
+                <ResourceDictionary Source="/Styles/Buttons.xaml"/>
+                <ResourceDictionary Source="/Styles/Texts.xaml"/>
+                <ResourceDictionary Source="/Styles/Windows.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>
