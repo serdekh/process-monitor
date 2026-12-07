@@ -1,5 +1,6 @@
 ﻿using ProcessMonitor.Client.ViewModels.Base;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Shell;
 
 namespace ProcessMonitor.Client.ViewModels;
@@ -100,6 +101,11 @@ public class WindowViewModel : BaseViewModel
     public int TitleHeight { get; set; } = 40;
 
     /// <summary>
+    /// Bindable property that specifies how big the title of the main window is
+    /// </summary>
+    public GridLength TitleHeightGridLength => new GridLength(TitleHeight + ResizeBorder);
+
+    /// <summary>
     /// Initializes a new view model for the main window
     /// </summary>
     /// <param name="window">the actual window object passed from the code behind</param>
@@ -116,7 +122,32 @@ public class WindowViewModel : BaseViewModel
         _window = window;
 
         _window.StateChanged += OnWindowStateChanged;
+
+        MinimizeCommand = new RelayCommand(() => { _window.WindowState = WindowState.Minimized; });
+        MaximizeCommand = new RelayCommand(() => { _window.WindowState ^= WindowState.Maximized; });
+        CloseCommand = new RelayCommand(() => { _window.Close(); });
+        MenuCommand = new RelayCommand(() => { SystemCommands.ShowSystemMenu(_window, _window.PointToScreen(Mouse.GetPosition(_window))); });
     }
+
+    /// <summary>
+    /// Self explainatory
+    /// </summary>
+    public ICommand MinimizeCommand { get; set; }
+
+    /// <summary>
+    /// Self explainatory
+    /// </summary>
+    public ICommand MaximizeCommand { get; set; }
+
+    /// <summary>
+    /// Self explainatory
+    /// </summary>
+    public ICommand CloseCommand { get; set; }
+
+    /// <summary>
+    /// Shows a menu when clicking on a header button
+    /// </summary>
+    public ICommand MenuCommand { get; set; }
 
     /// <summary>
     /// Specifies a default handler for any window state change occurences
