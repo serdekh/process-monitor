@@ -9,7 +9,7 @@
         WindowStyle="None"
         WindowStartupLocation="CenterScreen"
         AllowsTransparency="True"
-        Title="ProcessMonitor" Height="600" Width="900">
+        Title="Process Monitor" Height="600" Width="900">
 
     <Window.Resources>
         <Style TargetType="{x:Type local:MainWindow}">
@@ -32,7 +32,48 @@
                                     </Border.Effect>                                    
                                 </Border>
                                 
-                                <!-- TODO: Continue with styling the template: add header -->
+                                <!-- The main window content -->
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <!-- Title bar-->
+                                        <RowDefinition Height="{Binding TitleHeightGridLength, FallbackValue=40}"/>
+                                        <!-- Drop shadow -->
+                                        <RowDefinition Height="Auto"/>
+                                        <!-- Window content-->
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    
+                                    <!-- Title bar -->
+                                    <Grid Grid.Column="0" Panel.ZIndex="1">
+                                        <Grid.ColumnDefinitions>
+                                            <!-- Icon -->
+                                            <ColumnDefinition Width="Auto"/>
+                                            <!-- Title-->
+                                            <ColumnDefinition Width="*"/>
+                                            <!-- Buttons-->
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        
+                                        <!-- Icon -->
+                                        <Button Style="{StaticResource SystemIconButton}" Command="{Binding MenuCommand}">
+                                            <Image Source="/Images/Logos/logo.png"></Image>
+                                        </Button>
+                                        
+                                        <!-- Title-->
+                                        <Viewbox Grid.Column="1" Margin="0">
+                                            <TextBlock Style="{StaticResource HeaderText}" Text="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=Title, FallbackValue=Title}">
+                                                
+                                            </TextBlock>
+                                        </Viewbox>
+                                        
+                                        <!-- Buttons -->
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                                            <Button Style="{StaticResource WindowControlButton}" Content="▁"></Button>
+                                            <Button Style="{StaticResource WindowControlButton}" Content="❐"></Button>
+                                            <Button Style="{StaticResource WindowCloseButton}" Content="✕"></Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
                             </Grid>
                             
                         </Border>
