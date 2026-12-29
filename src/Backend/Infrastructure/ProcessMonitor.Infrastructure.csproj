@@ -6,7 +6,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Future packages -->
+    <PackageReference Include="Grpc.AspNetCore" />
   </ItemGroup>
 
 </Project>
