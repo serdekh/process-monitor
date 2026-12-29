@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+option csharp_namespace = "ProcessMonitor.Contracts";
+
+package ProcessMonitor;
+
+service ProcessMonitor {
+    rpc Ping (PingRequest) returns (PingReply);
+    rpc StartMonitoring (StartMonitoringRequest) returns (StartMonitoringReply);
+    rpc StopMonitoring (StopMonitoringRequest) returns (StopMonitoringReply);
+    rpc GetStatus (GetStatusRequest) returns (GetStatusReply);
+    rpc StreamTelemetry (StreamTelemetryRequest) returns (stream TelemetrySnapshot);
+}
+
+message PingRequest {}
+message PingReply { string message = 1; }
+
+message StartMonitoringRequest { int32 process_id = 1; }
+message StartMonitoringReply { bool successs = 1; string error = 2; }
+
+message StopMonitoringRequest {}
+message StopMonitoringReply { bool successs = 1; string error = 2; }
+
+message GetStatusRequest {}
+message GetStatusReply { 
+    bool is_monitoring = 1;
+    int32 process_id = 2; 
+}
+
+message StreamTelemetryRequest {}
+message TelemetrySnapshot {
+    int32 process_id = 1;
+    int64 timestamp_utc = 2;
+    // todo: add more telemetry fields later
+}

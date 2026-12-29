@@ -24,6 +24,6 @@ var app = builder.Build();
 
 app.MapGet("/", () => "Hello World!");
 
-app.MapGrpcService<GreeterService>();
+app.MapGrpcService<ProcessMonitorService>();
 
 app.Run();
