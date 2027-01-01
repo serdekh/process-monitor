@@ -11,6 +11,8 @@ public readonly record struct ProcessId
         _value = Value;
     }
 
+    public int Value => _value;
+
     public static ErrorOr<ProcessId> Create(int id)
     {
         if (id < 0)
@@ -21,7 +23,6 @@ public readonly record struct ProcessId
         return new ProcessId(id);
     }
 
-    // Temporary, just to avoid unwrapping in the ChannelTelemetryStream class
     public static ProcessId CreateUnsafe(int id)
     {
         return new ProcessId(id);

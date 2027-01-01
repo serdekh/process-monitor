@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
+using ErrorOr;
 using ProcessMonitor.Application.Interfaces;
 using ProcessMonitor.Domain.Entities;
 using ProcessMonitor.Domain.ValueObjects;
@@ -14,17 +15,9 @@ public class ChannelTelemetryStream : ITelemetryStream
     public async IAsyncEnumerable<TelemetrySnapshot> ReadAllAsync(
         [EnumeratorCancellation] CancellationToken cancellationToken)
     {
-        await Task.Run(() =>
+        await foreach (var item in TelemetryChannel.Instances.Reader.ReadAllAsync(cancellationToken))
         {
-            return new TelemetrySnapshot(
-                new ProcessId(1),
-                DateTime.UtcNow
-            ); 
-        });
-
-        yield return new TelemetrySnapshot(
-            new ProcessId(1),
-            DateTime.UtcNow
-        ); 
+            yield return item;
+        }
     }
 }

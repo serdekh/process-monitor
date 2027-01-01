@@ -5,17 +5,35 @@ namespace ProcessMonitor.Infrastructure.FakeAdapters;
 
 public class InMemorySessionState : ISessionState
 {
-    public ProcessId? TargetProcessId => null;
+    private readonly object _gate = new();
+    private ProcessId? _target;
+    private bool _isMonitoring = false;
 
-    public bool IsMonitoring => false;
+    public ProcessId? TargetProcessId
+    {
+        get { lock (_gate) return _target; }
+    }
+
+    public bool IsMonitoring 
+    {
+        get { lock (_gate) return _isMonitoring; }
+    }
 
     public void Start(ProcessId processId)
     {
-        
+        lock (_gate)
+        {
+            _target = processId;
+            _isMonitoring = true;
+        }
     }
 
     public void Stop()
     {
-        
+        lock (_gate)
+        {
+            _target = null;
+            _isMonitoring = false;
+        }
     }
 }
