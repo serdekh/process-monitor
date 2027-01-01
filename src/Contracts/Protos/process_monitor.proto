@@ -16,10 +16,10 @@ message PingRequest {}
 message PingReply { string message = 1; }
 
 message StartMonitoringRequest { int32 process_id = 1; }
-message StartMonitoringReply { bool successs = 1; string error = 2; }
+message StartMonitoringReply { bool success = 1; string error = 2; }
 
 message StopMonitoringRequest {}
-message StopMonitoringReply { bool successs = 1; string error = 2; }
+message StopMonitoringReply { bool success = 1; string error = 2; }
 
 message GetStatusRequest {}
 message GetStatusReply { 
